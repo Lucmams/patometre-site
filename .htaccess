@@ -30,7 +30,9 @@ RewriteCond %{DOCUMENT_ROOT}/$1.html -f
 RewriteRule ^(recette-[a-z-]+)/?$ /$1.html [L]
 
 # Versions linguistiques : /it/ -> site en italien, /it/ricetta-... -> page recette traduite
-RewriteRule ^(en|it|de|es|pt|ja|zh)/?$ /index.html [L]
+# en, it, de, es, pt : page d'accueil propre à la langue (titre, description, canonical) ; ja et zh : page commune
+RewriteRule ^(en|it|de|es|pt)/?$ /$1/index.html [L]
+RewriteRule ^(ja|zh)/?$ /index.html [L]
 RewriteCond %{THE_REQUEST} \s/(en|it|de|es|pt|ja|zh)/([a-z0-9-]+)\.html[\s?] [NC]
 RewriteRule ^ /%1/%2 [R=301,L]
 RewriteCond %{DOCUMENT_ROOT}/$1/$2.html -f
