@@ -1,0 +1,44 @@
+# Pâtomètre — tout vers https://patometre.com
+RewriteEngine On
+# Autres domaines (.ch, .fr, www, sous-domaine provisoire) -> patometre.com
+RewriteCond %{HTTP_HOST} !^patometre\.com$ [NC]
+RewriteRule ^(.*)$ https://patometre.com/$1 [R=301,L]
+# http -> https
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://patometre.com/$1 [R=301,L]
+
+# Calculateurs et pages pratiques : vraies pages (ex. /calculateur-pain, /a-propos)
+RewriteCond %{THE_REQUEST} \s/(calculateur-[a-z-]+|confidentialite|mentions-legales|conditions|a-propos|contact|recettes)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(calculateur-[a-z-]+|confidentialite|mentions-legales|conditions|a-propos|contact|recettes)/?$ /$1.html [L]
+# Versions linguistiques des pages légales
+RewriteCond %{DOCUMENT_ROOT}/$1/recettes.html -f
+RewriteRule ^(en|it|de|es|pt)/recettes/?$ /$1/recettes.html [L]
+RewriteRule ^(en|it|de|es|pt|ja|zh)/(confidentialite|mentions-legales|conditions|a-propos|contact|recettes)/?$ /index.html [L]
+
+# Pages recettes sans .html (ex. /recette-pate-a-pizza)
+RewriteCond %{THE_REQUEST} \s/(recette-[a-z-]+)\.html[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+RewriteRule ^(recette-[a-z-]+)/?$ /$1.html [L]
+
+# Versions linguistiques : /it/ -> site en italien, /it/ricetta-... -> page recette traduite
+RewriteRule ^(en|it|de|es|pt|ja|zh)/?$ /index.html [L]
+RewriteCond %{THE_REQUEST} \s/(en|it|de|es|pt|ja|zh)/([a-z0-9-]+)\.html[\s?] [NC]
+RewriteRule ^ /%1/%2 [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/$1/$2.html -f
+RewriteRule ^(en|it|de|es|pt|ja|zh)/([a-z0-9-]+)/?$ /$1/$2.html [L]
+
+<IfModule mod_deflate.c>
+AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json image/svg+xml
+</IfModule>
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType font/woff2 "access plus 1 year"
+ExpiresByType application/javascript "access plus 1 month"
+ExpiresByType application/json "access plus 1 day"
+ExpiresByType text/html "access plus 0 seconds"
+</IfModule>
+AddType font/woff2 .woff2
