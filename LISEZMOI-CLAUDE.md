@@ -6,4 +6,4 @@ Ce dépôt est **le site en ligne**. Chaque push sur `main` est publié automati
 - `ads.txt` est indispensable à AdSense : ne jamais le supprimer ni le modifier sans raison.
 - Toute nouvelle page va dans `sitemap.xml`.
 - Règles et objectifs du projet : `projets/Pâtomètre.md` dans le dépôt Lucmams/agenda-claude.
-- Calculateurs traduits : une page par langue (ex. `en/bread-dough-calculator.html`). Leurs adresses sont dans `CLANG` et `PATHK`, à compléter dans **toutes** les pages qui contiennent `function curl(k)`, plus les hreflang et `sitemap.xml`. Fait : pain, focaccia, brioche, pâte feuilletée et pâtes fraîches (en, it, de, es, pt).
+- Calculateurs traduits : une page par langue (ex. `en/bread-dough-calculator.html`). Leurs adresses sont dans `CLANG` et `PATHK`, à compléter dans **toutes** les pages qui contiennent `function curl(k)`, plus les hreflang et `sitemap.xml`. Fait : pain, focaccia, brioche, pâte feuilletée, pâtes fraîches et pâte brisée (en, it, de, es, pt).
