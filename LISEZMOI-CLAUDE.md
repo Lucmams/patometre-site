@@ -7,3 +7,6 @@ Ce dépôt est **le site en ligne**. Chaque push sur `main` est publié automati
 - Toute nouvelle page va dans `sitemap.xml`.
 - Règles et objectifs du projet : `projets/Pâtomètre.md` dans le dépôt Lucmams/agenda-claude.
 - Calculateurs traduits : une page par langue (ex. `en/bread-dough-calculator.html`). Leurs adresses sont dans `CLANG` et `PATHK`, à compléter dans **toutes** les pages qui contiennent `function curl(k)`, plus les hreflang et `sitemap.xml`. Fait : pain, focaccia, brioche, pâte feuilletée, pâtes fraîches, pâte brisée, crêpes et cookies : les 8 sont faits (en, it, de, es, pt).
+- **Pré-rendu** : le HTML des 54 calculateurs contient déjà, dans sa langue, ce que le JavaScript affiche (questions, tableau, étapes, exemple de recette), pour les robots sans JavaScript. Après toute modification des données `D`, des textes ou de `i18n/*.json`, relancer `node outils/prerendre.cjs` (Playwright requis). Une clé de `i18n` est le texte français exact : changer un texte français oblige à changer sa clé dans les 7 fichiers.
+- `a-propos`, `confidentialite`, `mentions-legales`, `conditions` et `contact` n'ont plus le calculateur : leur texte français est dans leur HTML, et aussi dans `LEGAL` des autres pages. Modifier les deux.
+- Recettes : `dateModified`, la date visible et `lastmod` du sitemap changent ensemble, seulement quand le contenu de la recette change.

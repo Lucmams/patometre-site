@@ -1,6 +1,8 @@
 # Pâtomètre — tout vers https://patometre.com
 # Fichiers du dépôt Git : jamais servis
 RedirectMatch 404 /\.git(/|$)
+# Outils de génération : jamais servis
+RedirectMatch 404 ^/outils(/|$)
 <FilesMatch "(^\.gitignore|^LISEZMOI-CLAUDE\.md)$">
 Require all denied
 </FilesMatch>
