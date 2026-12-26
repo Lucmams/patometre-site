@@ -150,7 +150,7 @@ button:focus-visible{outline:3px solid var(--basil);outline-offset:2px}
 .cont h2{font-size:clamp(28px,3.4vw,38px);margin:0 0 10px}
 .cont p,.cont li{max-width:68ch}
 .ref{overflow-x:auto}.ref table{min-width:560px}.ref th{text-align:left;font-size:14px;color:var(--mut);padding:8px 0;border-bottom:2px solid var(--line)}
-.ref td{font-size:16px;padding:10px 0}.ref td:not(:first-child),.ref th:not(:first-child){text-align:right}
+.ref td{font-size:16px;padding:10px 0}.ref td a{color:var(--red2);font-weight:600;display:inline-block;padding:4px 0}.ref td:not(:first-child),.ref th:not(:first-child){text-align:right}
 details{border-bottom:1px solid var(--line);padding:14px 0;max-width:820px}
 summary{font-weight:700;font-size:17px;cursor:pointer;min-height:28px}
 .soon{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}.soon span{padding:8px 14px;border-radius:999px;border:1.5px dashed var(--line);color:var(--mut)}
@@ -351,7 +351,7 @@ nav .acc{color:#fff;font-weight:700;text-decoration:none;border:1.5px solid #fff
  <div class="wrap">
   <h2>Referenzverhältnisse</h2>
   <p>Alle Zutaten werden in Prozent des Mehlgewichts angegeben, das immer 100 % beträgt. 65 % Wasser bedeutet 650 g Wasser auf 1 kg Mehl: So passt sich das Rezept jeder Menge an.</p>
-  <div class="ref"><table><thead id="refh"><tr><th>Stil</th><th>Gewicht</th><th>Wasser</th><th>Salz</th><th>Olivenöl</th><th>Zucker oder Honig</th></tr></thead><tbody id="ref"><tr><td>Neapolitanisch</td><td>250 g</td><td>62 %</td><td>2,8 %</td><td>–</td><td>–</td></tr><tr><td>Neapolitanisch modern</td><td>270 g</td><td>70 %</td><td>2,8 %</td><td>–</td><td>–</td></tr><tr><td>Dünne Römische</td><td>180 g</td><td>58 %</td><td>2,2 %</td><td>4 %</td><td>–</td></tr><tr><td>New York</td><td>300 g</td><td>63 %</td><td>2 %</td><td>2,5 %</td><td>1,5 %</td></tr><tr><td>Teglia / Blech</td><td>700 g</td><td>80 %</td><td>2,5 %</td><td>3 %</td><td>–</td></tr><tr><td>Detroit</td><td>450 g</td><td>70 %</td><td>2 %</td><td>1 %</td><td>–</td></tr></tbody></table></div>
+  <div class="ref"><table><thead id="refh"><tr><th>Stil</th><th>Gewicht</th><th>Wasser</th><th>Salz</th><th>Olivenöl</th><th>Zucker oder Honig</th></tr></thead><tbody id="ref"><tr><td><a href="/de/rezept-neapolitanischer-pizzateig">Neapolitanisch</a></td><td>250 g</td><td>62 %</td><td>2,8 %</td><td>–</td><td>–</td></tr><tr><td><a href="/de/rezept-pizza-napoletana-contemporanea-biga">Neapolitanisch modern</a></td><td>270 g</td><td>70 %</td><td>2,8 %</td><td>–</td><td>–</td></tr><tr><td><a href="/de/rezept-duenne-roemische-pizza">Dünne Römische</a></td><td>180 g</td><td>58 %</td><td>2,2 %</td><td>4 %</td><td>–</td></tr><tr><td><a href="/de/rezept-new-york-pizza">New York</a></td><td>300 g</td><td>63 %</td><td>2 %</td><td>2,5 %</td><td>1,5 %</td></tr><tr><td><a href="/de/rezept-pizza-in-teglia">Teglia / Blech</a></td><td>700 g</td><td>80 %</td><td>2,5 %</td><td>3 %</td><td>–</td></tr><tr><td><a href="/de/rezept-detroit-pizza">Detroit</a></td><td>450 g</td><td>70 %</td><td>2 %</td><td>1 %</td><td>–</td></tr></tbody></table></div>
  </div>
  <!-- EMPLACEMENT PUB 2 (AdSense) : dans le contenu -->
 </section>
@@ -689,7 +689,7 @@ function render(k){
  renderSteps(P.steps);
  const qh=q.mode==='count'?t('Poids'):'g/cm²';
  $('refh').innerHTML=`<tr><th>${t('Style')}</th><th>${qh}</th>${P.ing.map(i=>`<th>${i[1].split(' (')[0].split('（')[0]}</th>`).join('')}</tr>`;
- $('ref').innerHTML=P.styles.map(s=>`<tr><td>${s.name}</td><td>${q.mode==='count'?s.q.w+' g':pc(s.dens)}</td>${P.ing.map(i=>`<td>${s.v[i[0]]?pct(s.v[i[0]]):'–'}</td>`).join('')}</tr>`).join('');
+ $('ref').innerHTML=P.styles.map(s=>`<tr><td>${rurl(k,s.id)?`<a href="${rurl(k,s.id)}">${s.name}</a>`:s.name}</td><td>${q.mode==='count'?s.q.w+' g':pc(s.dens)}</td>${P.ing.map(i=>`<td>${s.v[i[0]]?pct(s.v[i[0]]):'–'}</td>`).join('')}</tr>`).join('');
  $('faq').innerHTML=P.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
  $('note').textContent=isF()?t('Quantité de levure estimée : elle varie selon la farine et la levure utilisées. Ajustez au besoin.'):t('Les œufs sont comptés à 50 g sans coquille (calibre moyen), un jaune à 18 g.');
  const st=ld('patometre:'+k);
