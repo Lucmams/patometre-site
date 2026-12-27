@@ -27,7 +27,7 @@ async function rendu(nav,base,f,lang){
   document.querySelectorAll('#qty input,#ing input').forEach(e=>e.setAttribute('value',e.value));
   const g=id=>document.getElementById(id),b={};for(const id of BLOCS)b[id]=g(id).innerHTML;
   return {b,h:Object.fromEntries(CACHES.map(id=>[id,g(id).hidden])),skip:[...(document.documentElement.innerHTML.match(/const SKIPT=new Set\(\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g))].map(m=>m[1]),
-   pop:Object.fromEntries([...document.querySelectorAll('#pop a[data-r]')].map(a=>[a.dataset.r,a.getAttribute('href')])),menu:document.querySelector('#bmenu a').getAttribute('href'),h1:g('h1').textContent,lead:g('lead').textContent}},{BLOCS,CACHES});
+   pop:Object.fromEntries([...document.querySelectorAll('#pop a[data-r]')].map(a=>[a.dataset.r,a.getAttribute('href')])),menu:document.querySelector('#bmenu a:not(.hm)').getAttribute('href'),h1:g('h1').textContent,lead:g('lead').textContent}},{BLOCS,CACHES});
  await ctx.close();if(err.length)throw Error(f+' : '+err.join(' | '));return o}
 
 function ecrire(f,lang,o,recettes){
@@ -56,7 +56,7 @@ function ecrire(f,lang,o,recettes){
    if(id==='styles')b=b.replace(/aria-label="([^"]*)"/,()=>`aria-label="${encA(lang==='fr'?'Style':dict.Style)}"`);
    if(!recettes&&CACHES.includes(id)){b=b.replace(/ hidden(?=[ >])/,'');if(o.h[id])b=b.replace(/>$/,' hidden>')}
    const dr=(b.match(/\sdata-r="([^"]+)"/)||[])[1];if(dr&&o.pop[dr])b=b.replace(/href="[^"]*"/,`href="${o.pop[dr]}"`);
-   if(menu&&nom==='a'){b=b.replace(/href="[^"]*"/,`href="${o.menu}"`);menu=false}
+   if(menu&&nom==='a'&&!tok.includes('class="hm"')){b=b.replace(/href="[^"]*"/,`href="${o.menu}"`);menu=false}
    if(id==='bmenu')menu=true;
    out+=b}
   if(vide)continue;
