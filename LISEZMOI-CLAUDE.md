@@ -11,3 +11,4 @@ Ce dépôt est **le site en ligne**. Chaque push sur `main` est publié automati
 - `a-propos`, `confidentialite`, `mentions-legales`, `conditions` et `contact` n'ont plus le calculateur : leur texte français est dans leur HTML, et aussi dans `LEGAL` des autres pages. Modifier les deux.
 - Recettes : `dateModified`, la date visible et `lastmod` du sitemap changent ensemble, seulement quand le contenu de la recette change.
 - Dans le tableau « proportions de référence » des calculateurs, chaque style renvoie vers la page de sa recette (adresses dans `RPL` et `RP`). Un style sans recette (« Express 12 h » en focaccia) reste en texte simple.
+- Page de saison : `recette-galette-des-rois.html` (français seulement, sans calculateur, image dessinée). Elle est annoncée par la ligne « De saison » (`.saison`) de `index.html` et `recettes.html` : la retirer fin janvier, garder la page.
