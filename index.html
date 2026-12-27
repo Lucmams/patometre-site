@@ -1107,7 +1107,7 @@ $('lang').innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v
 async function setLang(l,first){try{setTimeout(()=>{const b=$('shareBtn');if(b){b.setAttribute('aria-label',t('Partager'));b.title=t('Partager')}},0)}catch(e){}
  if(!LANGS[l])l='fr';
  let d={s:{},f:{},legal:{}};
- if(l!=='fr'){try{const r=await fetch('i18n/'+l+'.json');if(!r.ok)throw 0;d=await r.json()}catch(e){if(!first){$('lang').value=LANG;return}l='fr'}}
+ if(l!=='fr'){try{const r=await fetch('i18n/'+l+'.json?v=20261227');if(!r.ok)throw 0;d=await r.json()}catch(e){if(!first){$('lang').value=LANG;return}l='fr'}}
  LANG=l;DICT={s:d.s||{},f:d.f||{},legal:d.legal||{}};$('lang').value=l;$('langC').textContent=l.toUpperCase();{const ra=$('bmenu')&&$('bmenu').querySelector('a');if(ra)ra.href=rurl('pizza','napo')||'/recette-pate-a-pizza'}document.querySelectorAll('#pop a[data-r]').forEach(a=>{const[k,i]=a.dataset.r.split('/');a.href=rurl(k,i)||a.href});sv('patometre:lang',l);
  if(!ld('patometre:pays')&&PAYS[DEFPAYS[l]]){$('pays').value=DEFPAYS[l];fillFl();prevFl=$('fl').value}
  {const pm=location.pathname.match(/^\/(?:[a-z]{2}\/)(confidentialite|mentions-legales|conditions|a-propos|contact|recettes)\/?$/);if(pm&&!location.hash)history.replaceState(null,'','/#'+pm[1])}

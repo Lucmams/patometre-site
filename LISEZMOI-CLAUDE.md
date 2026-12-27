@@ -12,3 +12,4 @@ Ce dépôt est **le site en ligne**. Chaque push sur `main` est publié automati
 - Recettes : `dateModified`, la date visible et `lastmod` du sitemap changent ensemble, seulement quand le contenu de la recette change.
 - Dans le tableau « proportions de référence » des calculateurs, chaque style renvoie vers la page de sa recette (adresses dans `RPL` et `RP`). Un style sans recette (« Express 12 h » en focaccia) reste en texte simple.
 - Page de saison : `recette-galette-des-rois.html` (français seulement, sans calculateur, image dessinée). Elle est annoncée par la ligne « De saison » (`.saison`) de `index.html` et `recettes.html` : la retirer fin janvier, garder la page.
+- **Cache des traductions** : Hostinger et les navigateurs gardent `i18n/*.json` 24 h. Après toute modification de ces fichiers, changer le numéro `json?v=AAAAMMJJ` dans toutes les pages (`grep -rl "json?v=" --include=*.html .`), sinon les nouveaux textes s'affichent en français.

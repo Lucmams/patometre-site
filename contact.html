@@ -337,7 +337,7 @@ $('lang').innerHTML=Object.entries(LANGS).map(([k,v])=>`<option value="${k}">${v
 async function setLang(l,first){
  if(!LANGS[l])l='fr';
  let d={s:{},f:{},legal:{}};
- if(l!=='fr'){try{const r=await fetch('i18n/'+l+'.json');if(!r.ok)throw 0;d=await r.json()}catch(e){if(!first){$('lang').value=LANG;return}l='fr'}}
+ if(l!=='fr'){try{const r=await fetch('i18n/'+l+'.json?v=20261227');if(!r.ok)throw 0;d=await r.json()}catch(e){if(!first){$('lang').value=LANG;return}l='fr'}}
  LANG=l;DICT={s:d.s||{},f:d.f||{},legal:d.legal||{}};$('lang').value=l;$('langC').textContent=l.toUpperCase();$('bmenu').querySelector('a').href=rurl('pizza','napo')||'/recette-pate-a-pizza';sv('patometre:lang',l);
  applyStatic();$('shareBtn').setAttribute('aria-label',t('Partager'));$('shareBtn').title=t('Partager');fillNav();page();
 }
