@@ -23,6 +23,7 @@ RewriteRule ^(calculateur-[a-z-]+|confidentialite|mentions-legales|conditions|a-
 # Versions linguistiques des pages légales
 RewriteCond %{DOCUMENT_ROOT}/$1/recettes.html -f
 RewriteRule ^(en|it|de|es|pt)/recettes/?$ /$1/recettes.html [L]
+RewriteCond %{DOCUMENT_ROOT}/$1/$2.html !-f
 RewriteRule ^(en|it|de|es|pt|ja|zh)/(confidentialite|mentions-legales|conditions|a-propos|contact|recettes)/?$ /index.html [L]
 
 # Pages recettes sans .html (ex. /recette-pate-a-pizza)
