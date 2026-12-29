@@ -167,6 +167,7 @@ nav a.lk[aria-current=page]{border-bottom-color:#fff;font-weight:700}
 .cards a span{font-size:14px;color:var(--mut)}
 .cards a[aria-current=page]{border-color:var(--red)}
 .cards a:hover{border-color:var(--red)}
+.gorec{display:block;margin:18px 0 0;padding:13px 18px;border:1.5px solid var(--red);border-radius:10px;color:var(--red2);font-weight:700;text-align:center;text-decoration:none}
 .cards.rcards a{padding:0;overflow:hidden}
 .rcards img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .rcards b,.rcards span{margin:0 16px}.rcards a b{margin:12px 16px 14px;font-size:19px;line-height:1.2}
@@ -328,6 +329,7 @@ nav .acc{color:#fff;font-weight:700;text-decoration:none;border:1.5px solid #fff
    </div>
    <table><tbody id="rows"><tr><td>Farine 00 / blanche T45–T55<div class="bar"><i style="width:100.0%"></i></div></td><td class="g">284 g</td></tr><tr><td>Œufs entiers<span class="sub">≈ 3,1 œufs (50 g sans coquille)</span><div class="bar"><i style="width:55.0%"></i></div></td><td class="g">156 g</td></tr></tbody></table>
    <div id="extraBox"><h2 id="extraTitle" style="font-size:22px;margin:22px 0 0">Pour la cuisson</h2><table><tbody id="extra"><tr><td>Temps de cuisson</td><td style="text-align:right;font-weight:700;font-size:16px;padding-left:12px">2 à 3 min (tagliatelle) · 4 à 5 min si séchées</td></tr><tr><td>Eau de cuisson</td><td style="text-align:right;font-weight:700;font-size:16px;padding-left:12px">5 L</td></tr><tr><td>Gros sel</td><td class="g" style="font-size:22px">50 g</td></tr></tbody></table></div>
+   <a id="goRec" class="gorec" href="/recettes" hidden>Voir la recette avec ces quantités →</a>
    <div class="warns" id="warns" hidden role="status"></div>
    <div class="tip" id="tip"><b>Astuce :</b> Jusqu'à obtenir une pâte lisse et ferme. Si elle colle, ajoutez un peu de farine ; si elle se fend, un peu d'eau.</div>
    <div id="planBox" hidden>
@@ -664,6 +666,14 @@ function yeastPct(ht,t,hf){
 
 // ---------- État ----------
 const isF=()=>!!(P&&P.ferm&&!(curS&&curS.nf));
+// Quantités modifiées, par recette : relues par les pages recettes
+const ADK='patometre:adapt';
+function adapter(mod,q){const k=cur+'/'+curS.id,m=ld(ADK)||{},g=$('goRec'),st=ld('patometre:'+cur);
+ mod=mod||$('waste').checked||Object.keys(curS.q).some(i=>$(i)&&Math.abs(num(i)-curS.q[i])>0.001)||(P.flour&&$('fl').value!==flDef());
+ if(mod)m[k]={l:LANG,q,rows:last.rows.map(r=>[r[0],r[1],r[3]]),extraT:last.extraT,extra:last.extra,ferm:last.ferm,st};else delete m[k];sv(ADK,m);
+ if(g){const u=LANG==='fr'&&rurl(cur,curS.id);g.hidden=!u;if(u)g.href=u;g.textContent=mod?'Voir la recette avec ces quantités →':'Voir la recette complète →'}}
+function flDef(){const av=PAYS[$('pays').value].f;return [curS.fl||'blanche',{mi:'blanche',bise:'complete',complete:'bise',forte:'blanche',fleur:'blanche'}[curS.fl],'blanche'].find(x=>x&&av[x])}
+function remettre(st){if(P.flour&&st.fl&&PAYS[$('pays').value].f[st.fl]){$('fl').value=st.fl;prevFl=st.fl}for(const id in st.v){if($(id))$(id).value=st.v[id]}$('y').value=st.y||'fresh';$('waste').checked=!!st.w;calc()}
 let P,cur,curS,prevFl='blanche',recipe='',last=null,pendingOpen=null,PLS=null;
 try{const q=new URLSearchParams(location.search).get('r');if(q){const j=JSON.parse(decodeURIComponent(escape(atob(q.replace(/-/g,'+').replace(/_/g,'/')))));if(j&&j.d&&j.s){pendingOpen={dough:j.d,style:j.s,vals:j.v||{},y:j.y,w:j.w,pays:j.p,fl:j.f}}history.replaceState(null,'',location.pathname+location.hash)}}catch(e){}
 const ld=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}};
@@ -702,7 +712,7 @@ function render(k){
  $('faq').innerHTML=P.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
  $('note').textContent=isF()?t('Quantité de levure estimée : elle varie selon la farine et la levure utilisées. Ajustez au besoin.'):t('Les œufs sont comptés à 50 g sans coquille (calibre moyen), un jaune à 18 g.');
  const st=ld('patometre:'+k);
- if(st&&st.s&&P.styles.some(s=>s.id===st.s)){applyStyle(st.s,0);if(P.flour&&st.fl&&PAYS[$('pays').value].f[st.fl]){$('fl').value=st.fl;prevFl=st.fl}for(const id in st.v){if($(id))$(id).value=st.v[id]}$('y').value=st.y||'fresh';$('waste').checked=!!st.w;calc()}
+ if(st&&st.s&&P.styles.some(s=>s.id===st.s)){applyStyle(st.s,0);remettre(st)}
  else applyStyle(P.styles[0].id,0);
 }
 // Proportions optimisées pour le style + la farine choisie
@@ -854,15 +864,15 @@ function calc(){
   else tip=tf('tip_plan',{ht:pc(ht),t:pc(tc)});
  }else tip=tf('tip_astuce',{x:((curS&&curS.steps)||P.steps)[1][1]});
  $('tip').innerHTML=tip;
- const nW=checks(fo,ht,hf,tc,isF()?yeastPct(ht,tc,hf):1,lev>0);
- {const o=optimal(curS,null,$('y').value);let mod=P.ing.some(i=>Math.abs(num('i_'+i[0])-(o.v[i[0]]||0))>0.001);
+ let mod=false;const nW=checks(fo,ht,hf,tc,isF()?yeastPct(ht,tc,hf):1,lev>0);
+ {const o=optimal(curS,null,$('y').value);mod=P.ing.some(i=>Math.abs(num('i_'+i[0])-(o.v[i[0]]||0))>0.001);
   if(isF())mod=mod||Object.keys(o.f).some(k=>Math.abs(num(k)-o.f[k])>0.001)||$('y').value!==o.y;
   $('status').innerHTML=mod?(nW?t('Proportions personnalisées, hors des plages conseillées : voir les points à vérifier.'):t('Proportions personnalisées, dans les plages conseillées : la levure et les quantités sont recalculées.')):'<span style="color:var(--basil)">'+(fo?t('✓ Proportions optimisées pour ce style et cette farine'):t('✓ Proportions optimisées pour ce style'))+'</span>';}
  const PL=planning(ht,hf,tc,lev>0);
  last={title:`${P.nav} · ${curS.name}`,sub:tf('last_sub',{q:qsub,g:fmt(total)}),rows:rows.map(r=>[r[0],fmt(Math.max(0,r[1]))+' g',pct(r[2]*100),r[3]||'']),extraT:P.extra?(curS.xt||P.extra.t):'',extra:G.map(g=>[g[0],typeof g[1]==='number'?fmt(g[1])+' g':String(g[1])]),plan:PL||[],ferm:isF()?(hf?tf('ferm_line_f',{ht:hm(ht),t:pc(tc),hf:hm(hf)}):tf('ferm_line',{ht:hm(ht),t:pc(tc)})):''};
  recipe=`${last.title} — ${qsub}\n`+rows.map(r=>`${r[0]} : ${fmt(Math.max(0,r[1]))} g`).join('\n')+(last.ferm?'\n'+last.ferm:'')+(G.length?`\n${curS.xt||P.extra.t} : `+G.map(g=>`${g[0]} ${typeof g[1]==='number'?fmt(g[1])+' g':g[1]}`).join(', '):'')+(PL?'\n\n'+t('Planning')+' :\n'+PL.join('\n'):'')+'\n— '+t('calculé sur Pâtomètre');
  const vals={};document.querySelectorAll('#qty input,#ing input,#ferm input').forEach(e=>vals[e.id]=e.value);
- sv('patometre:'+cur,{s:curS.id,v:vals,y:$('y').value,w:$('waste').checked,fl:P.flour?$('fl').value:null});
+ sv('patometre:'+cur,{s:curS.id,v:vals,y:$('y').value,w:$('waste').checked,fl:P.flour?$('fl').value:null});adapter(mod,qsub);
  if(P.flour)sv('patometre:pays',{p:$('pays').value,f:$('fl').value});
 }
 $('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(b){applyStyle(b.dataset.id,0);setStyleOpen(false)}});
@@ -1138,8 +1148,8 @@ const _ttl=document.title;const route=()=>{route0();const pk=PATHK[location.path
  if(lg){const L0=LEGAL[k],L1=DICT.legal&&DICT.legal[k],L=L1?{t:L1.t,l:L1.l,b:fillSite(L1.b)}:L0;$('h1').textContent=L.t;$('lead').textContent=L.l;document.title=L.t+' · Pâtomètre';$('legal').innerHTML=L.b;$('mbar').hidden=true;$('accLink').removeAttribute('aria-current');document.querySelectorAll('[data-k]').forEach(a=>a.removeAttribute('aria-current'));return}
  $('accLink').toggleAttribute('aria-current',acc);
  if(acc){$('h1').textContent=t('Mes recettes');$('lead').textContent=t('Retrouvez vos recettes enregistrées, rouvrez-les dans le calculateur ou téléchargez-les en PDF.');document.title=t('Mes recettes')+' · Pâtomètre';document.querySelectorAll('[data-k]').forEach(a=>a.removeAttribute('aria-current'));$('mbar').hidden=true;showAcct();return}
- render(D[k]?k:'pizza');
- if(sub&&D[k]&&P.styles.some(x=>x.id===sub))applyStyle(sub,0);
+ const ad=sub&&(ld(ADK)||{})[k+'/'+sub];render(D[k]?k:'pizza');
+ if(sub&&D[k]&&P.styles.some(x=>x.id===sub)){applyStyle(sub,0);if(ad&&ad.st)remettre(ad.st)}
  if(pendingOpen){const r=pendingOpen;pendingOpen=null;loadRecipe(r)}try{mbar()}catch(e){}};
 $('cform').addEventListener('submit',async e=>{e.preventDefault();const m=$('cmsg'),b=$('csend');const d={name:$('cn').value.trim(),email:$('ce').value.trim(),subject:$('cs').value.trim(),message:$('cm').value.trim(),website:$('cw').value,lang:LANG};
  const say=(x,err)=>{m.innerHTML=x;m.className='msg'+(err?' err':'')};
