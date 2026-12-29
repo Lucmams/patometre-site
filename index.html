@@ -672,8 +672,12 @@ const isF=()=>!!(P&&P.ferm&&!(curS&&curS.nf));
 const ADK='patometre:adapt';
 function adapter(mod,q){const k=cur+'/'+curS.id,m=ld(ADK)||{},g=$('goRec'),st=ld('patometre:'+cur);
  mod=mod||$('waste').checked||Object.keys(curS.q).some(i=>$(i)&&Math.abs(num(i)-curS.q[i])>0.001)||(P.flour&&$('fl').value!==flDef());
- if(mod)m[k]={l:LANG,q,rows:last.rows.map(r=>[r[0],r[1],r[3]]),extraT:last.extraT,extra:last.extra,ferm:last.ferm,st};else delete m[k];sv(ADK,m);
+ if(mod)m[k]={l:LANG,q,rows:last.rows.map(r=>[r[0],r[1],r[3]]),extraT:last.extraT,extra:last.extra,ferm:last.ferm,temps:temps(),st};else delete m[k];sv(ADK,m);
  if(g){const u=LANG==='fr'&&rurl(cur,curS.id);g.hidden=!u;if(u)g.href=u;g.textContent=mod?'Voir la recette avec ces quantités →':'Voir la recette complète →'}}
+// Temps de pousse modifiés : écart avec le repos d'origine et planning en durées (null si rien n'a changé)
+function temps(){if(!isF())return null;const lev=$('y').value==='levain',lev0=curS.y==='levain',o=optimal(curS,P.flour?FL.find(x=>x.id===flDef()):null,curS.y).f,ht=num('ht'),hf=num('hf'),tc=num('t');
+ if(lev===lev0&&['ht','hf','t'].every(i=>o[i]==null||Math.abs(num(i)-o[i])<0.001))return null;
+ return {...(lev===lev0?{ecart:ht+hf-(o.ht||0)-(o.hf||0)}:{total:ht+hf+(cur==='feuilletee'?4:0)+(curS.bg&&!lev?18:0)}),plan:buildSteps(Date.now(),ht,hf,tc,lev).map(x=>[t(x[1]),x[2]?t(x[2]):''])}}
 function flDef(){const av=PAYS[$('pays').value].f;return [curS.fl||'blanche',{mi:'blanche',bise:'complete',complete:'bise',forte:'blanche',fleur:'blanche'}[curS.fl],'blanche'].find(x=>x&&av[x])}
 function remettre(st){if(P.flour&&st.fl&&PAYS[$('pays').value].f[st.fl]){$('fl').value=st.fl;prevFl=st.fl}for(const id in st.v){if($(id))$(id).value=st.v[id]}$('y').value=st.y||'fresh';$('waste').checked=!!st.w;calc()}
 let P,cur,curS,prevFl='blanche',recipe='',last=null,pendingOpen=null,PLS=null;

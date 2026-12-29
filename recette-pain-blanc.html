@@ -59,7 +59,7 @@ h2{font:400 clamp(24px,3vw,30px)/1.15 'Abril Fatface',serif;margin:0 0 14px}
 .ing{list-style:none;margin:0;padding:0}.ing li{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}.ing b{flex:none;min-width:4.2em;text-align:right;color:var(--red2);white-space:nowrap}
 .note,.small{font-size:15px;color:var(--mut)}
 .sidep{margin:22px 0 0}.sidep img{display:block;width:100%;height:auto;border-radius:14px}.sidep figcaption{font-size:13.5px;color:var(--mut);margin-top:8px;line-height:1.45}
-.mq{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 6px}.mq button{font:600 14px Figtree,sans-serif;color:var(--red2);background:none;border:0;padding:8px 0;min-height:44px;text-decoration:underline;cursor:pointer}#miennes h3{margin:18px 0 0}
+.mq{display:flex;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;background:var(--card);border-radius:12px;padding:12px 14px;margin:0 0 6px}.mq button{font:600 14px Figtree,sans-serif;color:var(--red2);background:none;border:0;padding:8px 0;min-height:44px;text-decoration:underline;cursor:pointer}#miennes h3{margin:18px 0 0}#monplan{background:var(--card);border-radius:12px;padding:16px 18px;margin:0 0 24px}#monplan h3{margin:0 0 6px}#monplan ol{margin:0;padding:0;list-style:none}#monplan li{padding:9px 0;border-bottom:1px dashed var(--line)}#monplan li b,#monplan li span{display:block}#monplan li span,#monplan p{color:var(--mut);font-size:15px}#monplan p{margin:12px 0 0}
 @media print{.mq button{display:none}}
 .cta{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;background:var(--red);color:#fff;border-radius:14px;padding:16px 20px;margin:22px 0 0}
 .cta p{margin:0;font-weight:600}.cta a{background:#fff;color:var(--red);font-weight:700;text-decoration:none;padding:11px 18px;border-radius:10px;white-space:nowrap}
@@ -169,16 +169,18 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches){
 (function(){const b=document.getElementById('shareBtn');if(!b)return;b.addEventListener('click',async()=>{const url=location.origin+location.pathname,title=document.title;if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,url});return}catch(e){if(e&&e.name==='AbortError')return}}try{await navigator.clipboard.writeText(url);const t=document.createElement('div');t.className='shtoast';t.setAttribute('role','status');t.textContent=b.dataset.ok;document.body.appendChild(t);setTimeout(()=>t.remove(),2500)}catch(e){prompt(b.title,url)}})})();</script>
 <script>
 /* Quantités réglées dans le calculateur (mémorisées sur l'appareil), affichées à la place de celles d'origine */
-{const lien=document.querySelector('.cta a'),cle=lien&&lien.hash.slice(1),ul=document.querySelector('ul.ing'),note=ul&&ul.parentNode.querySelector('.note'),qte=document.querySelector('.facts span'),orig=qte&&qte.textContent;
+{const lien=document.querySelector('.cta a'),cle=lien&&lien.hash.slice(1),ul=document.querySelector('ul.ing'),note=ul&&ul.parentNode.querySelector('.note'),qte=document.querySelector('.facts span'),orig=qte&&qte.textContent,rep=[...document.querySelectorAll('.facts li')].find(l=>l.firstChild.textContent==='Repos')?.lastChild,rep0=rep&&rep.textContent,etapes=document.querySelector('ol.steps');
+const duree=(t,x)=>{const m=t.match(/^(\d+) h(?: (\d+))?$/),h=x.total!=null?x.total:m?+m[1]+(m[2]||0)/60+x.ecart:null;if(h==null)return t;const n=Math.round(h*12)*5,r=n%60;return n<60?n+' min':Math.floor(n/60)+' h'+(r?' '+String(r).padStart(2,'0'):'')};
 const lire=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},ecrire=(k,v)=>{try{v?localStorage.setItem(k,JSON.stringify(v)):localStorage.removeItem(k)}catch(e){}};
 const el=(n,x,c)=>{const e=document.createElement(n);if(x)e.textContent=x;if(c)e.className=c;return e};
 const liste=r=>{const u=el('ul','','ing');r.forEach(i=>{const l=el('li');l.append(el('b',i[1]),el('span',i[0]+(i[2]?' · '+i[2]:'')));u.append(l)});return u};
-const montrer=()=>{const v=document.getElementById('miennes');if(v)v.remove();const a=(lire('patometre:adapt')||{})[cle],ok=!!(a&&a.l==='fr'&&a.rows);
- ul.style.display=ok?'none':'';if(note)note.style.display=ok&&a.extra.length?'none':'';qte.textContent=ok?a.q:orig;if(!ok)return;
+const montrer=()=>{document.querySelectorAll('#miennes,#monplan').forEach(x=>x.remove());const a=(lire('patometre:adapt')||{})[cle],ok=!!(a&&a.l==='fr'&&a.rows);
+ ul.style.display=ok?'none':'';if(note)note.style.display=ok&&a.extra.length?'none':'';qte.textContent=ok?a.q:orig;const T=ok&&a.temps;if(rep)rep.textContent=T?duree(rep0,T):rep0;if(!ok)return;
+ if(T&&etapes){const p=el('div');p.id='monplan';const o=el('ol');T.plan.forEach(x=>{const l=el('li');l.append(el('b',x[0]));if(x[1])l.append(el('span',x[1]));o.append(l)});p.append(el('h3','Votre planning'),o,el('p','Pour les temps, suivez ce planning, même si les étapes ci-dessous en indiquent d\'autres. Elles expliquent les gestes.'));etapes.before(p)}
  const d=el('div');d.id='miennes';const t=el('div','','mq');t.append(el('b','Vos quantités : '+a.q));const b=el('button','Revenir à la recette d\'origine');b.type='button';
  b.addEventListener('click',()=>{const m=lire('patometre:adapt')||{};delete m[cle];ecrire('patometre:adapt',m);const [k,s]=cle.split('/'),c=lire('patometre:'+k);if(c&&c.s===s)ecrire('patometre:'+k,null);montrer()});
  t.append(b);d.append(t,liste(a.rows));if(a.extra.length)d.append(el('h3',a.extraT),liste(a.extra));if(a.ferm)d.append(el('p',a.ferm,'note'));
- d.append(el('p','Les durées, les étapes et le tableau des proportions restent ceux de la recette d\'origine ('+orig+').','note'));ul.before(d)};
+ d.append(el('p',(T?'Vos temps de repos sont dans « Votre planning », avant les étapes. Les étapes et le tableau':'Les durées, les étapes et le tableau')+' des proportions restent ceux de la recette d\'origine ('+orig+').','note'));ul.before(d)};
 if(cle&&ul&&qte){montrer();addEventListener('pageshow',e=>{if(e.persisted)montrer()})}}
 </script>
 </body>
