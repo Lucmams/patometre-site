@@ -8,6 +8,7 @@ const LANGS=['en','it','de','es','pt'];
 const lire=f=>fs.readFileSync(path.join(R,f),'utf8');
 const gabarit=f=>{const s=lire(f);return s.includes('const SRC=/*SRC*/')&&s.includes('id="calcGrid"')};
 const pages=['',...LANGS.map(l=>l+'/')].flatMap(d=>fs.readdirSync(path.join(R,d)).filter(f=>f.endsWith('.html')).map(f=>d+f)).filter(gabarit);
+// 'fam' (cartes des recettes de la famille) n'existe que dans les pages françaises.
 // Blocs remplis par le JavaScript. Le planning (dates du jour) est volontairement exclu.
 const BLOCS=['nav','cards','steps','faq','refh','ref','styles','styleCur','qty','ing','flhint','rows','extraTitle','extra','tip','status','note','totlabel','tot','totsub','langC'];
 const CACHES=['flourBox','ferm','planBox','extraBox'];
@@ -25,7 +26,7 @@ async function rendu(nav,base,f,lang){
  await p.waitForTimeout(150);
  const o=await p.evaluate(({BLOCS,CACHES})=>{
   document.querySelectorAll('#qty input,#ing input').forEach(e=>e.setAttribute('value',e.value));
-  const g=id=>document.getElementById(id),b={};for(const id of BLOCS)b[id]=g(id).innerHTML;
+  const g=id=>document.getElementById(id),b={};for(const id of [...BLOCS,'fam'])if(g(id))b[id]=g(id).innerHTML;
   return {b,h:Object.fromEntries(CACHES.map(id=>[id,g(id).hidden])),skip:[...(document.documentElement.innerHTML.match(/const SKIPT=new Set\(\[([^\]]*)\]/)[1].matchAll(/'([^']+)'/g))].map(m=>m[1]),
    pop:Object.fromEntries([...document.querySelectorAll('#pop a[data-r]')].map(a=>[a.dataset.r,a.getAttribute('href')])),menu:document.querySelector('#bmenu a:not(.hm)').getAttribute('href'),h1:g('h1').textContent,lead:g('lead').textContent}},{BLOCS,CACHES});
  await ctx.close();if(err.length)throw Error(f+' : '+err.join(' | '));return o}
@@ -40,7 +41,7 @@ function ecrire(f,lang,o,recettes){
  const tr=x=>{let fr=Object.hasOwn(old,x)?old[x]:x;if(Array.isArray(fr))fr=fr.length>1?fr.shift():fr[0];if(lang==='fr')return fr;const v=dict[fr];
   if(v==null){if(/[a-zà-ÿ]{2}/i.test(fr)&&!fr.includes('@'))manque.add(fr);return fr}
   vus.has(v)?vus.get(v).push(fr):vus.set(v,[fr]);return v};
- const blocs=recettes?['nav','cards','langC']:BLOCS,rempli=new Set();
+ const blocs=recettes?['nav','cards','langC']:'fam' in o.b?[...BLOCS,'fam']:BLOCS,rempli=new Set();
  let out='',pile=[],saute=0,jette=0,menu=false;
  for(const [tok] of s.slice(i,j).matchAll(/<!--[\s\S]*?-->|<[^>]+>|[^<]+/g)){
   if(tok[0]!=='<'){if(jette)continue;
