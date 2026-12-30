@@ -712,7 +712,7 @@ function render(k){
  const qh=q.mode==='count'?t('Poids'):'g/cm²';
  $('refh').innerHTML=`<tr><th>${t('Style')}</th><th>${qh}</th>${P.ing.map(i=>`<th>${i[1].split(' (')[0].split('（')[0]}</th>`).join('')}</tr>`;
  $('ref').innerHTML=P.styles.map(s=>`<tr><td>${rurl(k,s.id)?`<a href="${rurl(k,s.id)}">${s.name}</a>`:s.name}</td><td>${q.mode==='count'?s.q.w+' g':pc(s.dens)}</td>${P.ing.map(i=>`<td>${s.v[i[0]]?pct(s.v[i[0]]):'–'}</td>`).join('')}</tr>`).join('');
- $('fam').innerHTML=P.styles.map(s=>[RP[k+'/'+s.id],s.name,rurl(k,s.id)]).filter(x=>x[0]).concat(LANG==='fr'&&k==='feuilletee'?[['recette-galette-des-rois-photo','Galette des rois','/recette-galette-des-rois']]:[]).map(x=>`<a href="${x[2]}"><img src="/img/${x[0]}-16x9-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><b>${x[1]}</b></a>`).join('');
+ $('fam').innerHTML=P.styles.map(s=>[RP[k+'/'+s.id],s.name,rurl(k,s.id)]).filter(x=>x[0]).concat(LANG==='fr'&&k==='pizza'?[['recette-calzone-salentino-fritto','Calzone salentino fritto','/recette-calzone-salentino-fritto']]:LANG==='fr'&&k==='feuilletee'?[['recette-galette-des-rois-photo','Galette des rois','/recette-galette-des-rois']]:[]).map(x=>`<a href="${x[2]}"><img src="/img/${x[0]}-16x9-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><b>${x[1]}</b></a>`).join('');
  $('faq').innerHTML=P.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
  $('note').textContent=isF()?t('Quantité de levure estimée : elle varie selon la farine et la levure utilisées. Ajustez au besoin.'):t('Les œufs sont comptés à 50 g sans coquille (calibre moyen), un jaune à 18 g.');
  const st=ld('patometre:'+k);
