@@ -272,7 +272,7 @@ nav .acc{color:#fff;font-weight:700;text-decoration:none;border:1.5px solid #fff
 <g class="b-pat"><rect x="6.5" y="22.2" width="27" height="4.4" rx="2.2"/></g>
 <g class="b-let"><path d="M6.5 19.4c1.5-1.4 3-1.4 4.5 0s3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0 3-1.4 4.5 0 3 1.4 4.5 0"/></g>
 <g class="b-top"><path d="M7 16.2C7 8.8 33 8.8 33 16.2z"/><path d="M12.5 11.6c2.4-1.6 5.5-2.2 8.5-2" stroke-width="1.6" opacity=".7"/><g fill="currentColor" stroke="none"><circle cx="17" cy="13.4" r=".95"/><circle cx="22.5" cy="12.4" r=".95"/><circle cx="26.5" cy="14.2" r=".95"/></g></g>
-</svg></button><div class="bmenu" id="bmenu" hidden><a class="hm" href="/">Accueil</a><a href="/recette-pate-a-pizza">Recettes</a><a href="/">Calculateurs</a><a href="/a-propos">À propos</a><a href="/contact">Contact</a><a class="acct" href="#mes-recettes">Mon compte</a></div></span></span></nav>
+</svg></button><div class="bmenu" id="bmenu" hidden><a class="hm" href="/es/">Inicio</a><a href="/es/recettes">Recetas</a><a href="/es/a-propos">Sobre nosotros</a><a href="/es/contact">Contacto</a><a class="acct" href="#mes-recettes">Mi cuenta</a></div></span></span></nav>
   <h1 id="h1">Sobre Pâtomètre</h1>
   <p id="lead">La historia de un arquitecto que no puede resistirse a una bola de masa, entre Ginebra y el Salento.</p>
  </div>
@@ -280,8 +280,7 @@ nav .acc{color:#fff;font-weight:700;text-decoration:none;border:1.5px solid #fff
 
 <main>
 <section class="band" id="legalView">
- <div class="wrap legal"><article class="panel" id="legal" style="background:var(--bg)">
-<p class="lede">Me llamo Luca. Soy arquitecto de profesión, pero mis mejores obras las hago a menudo en mi cocina, con las manos en la harina.</p>
+ <div class="wrap legal"><article class="panel" id="legal" style="background:var(--bg)"><p class="lede">Me llamo Luca. Soy arquitecto de profesión, pero mis mejores obras las hago a menudo en mi cocina, con las manos en la harina.</p>
 <h2>Una pasión por la masa</h2>
 <p>Desde siempre, trabajar la masa me fascina. Ver cómo unos pocos gramos de harina, agua, sal y levadura se transforman en una pizza que se hincha en el horno, un pan de corteza crujiente o unos tagliatelle que se desenrollan bajo el rodillo sigue siendo para mí una pequeña magia. En el fondo, no está tan lejos de la arquitectura: proporciones justas, un poco de paciencia y mucha atención a los detalles.</p>
 <h2>Se acabó buscar por todas partes</h2>
@@ -299,7 +298,7 @@ nav .acc{color:#fff;font-weight:700;text-decoration:none;border:1.5px solid #fff
 </section>
 </main>
 
-<footer class="band"><div class="wrap">© 2026 Pâtomètre · Calculateurs de pâtes maison · <a href="/a-propos">À propos</a> · <a href="/mentions-legales">Mentions légales</a> · <a href="/confidentialite">Confidentialité</a> · <a href="/conditions">Conditions d'utilisation</a> · <a href="/contact">Contact</a> · <a href="/confidentialite" id="cookieLink">Gérer les cookies</a></div></footer>
+<footer class="band"><div class="wrap">© 2026 Pâtomètre · Calculadoras de masas caseras · <a href="/es/a-propos">Sobre nosotros</a> · <a href="/es/mentions-legales">Aviso legal</a> · <a href="/es/confidentialite">Privacidad</a> · <a href="/es/conditions">Condiciones de uso</a> · <a href="/es/contact">Contacto</a> · <a href="/es/confidentialite" id="cookieLink">Gestionar las cookies</a></div></footer>
 
 <script>
 {
@@ -326,7 +325,7 @@ const SITE={nom:'Pâtomètre',adresse:'Rue des Charmilles 34, 1203 Genève, Suis
 const mail=`<a href="mailto:${SITE.email}">${SITE.email}</a>`;
 const fillSite=b=>String(b).replace(/\{(domaine|nom|adresse|mail|version)\}/g,(m,k)=>k==='mail'?mail:k==='version'?(DICT.s[SITE.version]||SITE.version):SITE[k]);
 const FR={t:$('h1').textContent,l:$('lead').textContent,b:$('legal').innerHTML};
-function page(){const L1=DICT.legal&&DICT.legal[PAGE],L=L1?{t:L1.t,l:L1.l,b:fillSite(L1.b)}:FR;$('h1').textContent=L.t;$('lead').textContent=L.l;document.title=L.t+' · Pâtomètre';$('legal').innerHTML=L.b}
+function page(){const L1=DICT.legal&&DICT.legal[PAGE],L=L1?{t:L1.t,l:L1.l,b:fillSite(L1.b).replace(/(href=")\/(?=(a-propos|mentions-legales|confidentialite|conditions|contact)")/g,'$1/es/')}:FR;$('h1').textContent=L.t;$('lead').textContent=L.l;document.title=L.t+' · Pâtomètre';$('legal').innerHTML=L.b}
 let tt;function toast(x){let e=$('toast');if(!e){e=document.createElement('p');e.id='toast';e.className='toast';e.setAttribute('role','status');document.querySelector('main .legal').appendChild(e)}e.textContent=x;clearTimeout(tt);tt=setTimeout(()=>e.remove(),5000)}
 $('shareBtn').addEventListener('click',async()=>{const url=location.origin+location.pathname,title='Pâtomètre';
  if(navigator.share&&matchMedia('(pointer:coarse)').matches){try{await navigator.share({title,text:title,url});return}catch(e){if(e&&e.name==='AbortError')return}}
@@ -347,7 +346,7 @@ async function setLang(l,first){
  if(!LANGS[l])l='fr';
  let d={s:{},f:{},legal:{}};
  if(l!=='fr'){try{const r=await fetch('i18n/'+l+'.json?v=20261228');if(!r.ok)throw 0;d=await r.json()}catch(e){if(!first){$('lang').value=LANG;return}l='fr'}}
- LANG=l;DICT={s:d.s||{},f:d.f||{},legal:d.legal||{}};$('lang').value=l;$('langC').textContent=l.toUpperCase();$('bmenu').querySelector('a:not(.hm)').href=rurl('pizza','napo')||'/recette-pate-a-pizza';sv('patometre:lang',l);
+ LANG=l;DICT={s:d.s||{},f:d.f||{},legal:d.legal||{}};$('lang').value=l;$('langC').textContent=l.toUpperCase();$('bmenu').querySelector('a:not(.hm)').href='/es/recettes';sv('patometre:lang',l);
  applyStatic();$('shareBtn').setAttribute('aria-label',t('Partager'));$('shareBtn').title=t('Partager');fillNav();page();
 }
 $('lang').addEventListener('change',e=>{const v=e.target.value;sv('patometre:lang',v);location.href=(v==='fr'?'':'/'+v)+'/a-propos'});
@@ -360,14 +359,14 @@ b.addEventListener('click',e=>{e.stopPropagation();set(m.hidden)});
 document.addEventListener('click',e=>{if(!m.hidden&&!m.contains(e.target))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!m.hidden){set(false);b.focus()}});
 m.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});}
-window.catItems=k=>{if(!D[k])return null;const Q=loc(D[k]);return {calc:[Q.h1,curl(k)],head:t('Recettes'),items:Q.styles.map(x=>[x.name,rurl(k,x.id)||'#'+k+'/'+x.id]).concat(LANG==='fr'&&k==='feuilletee'?[['Galette des rois','/recette-galette-des-rois']]:[])}};
+window.catItems=k=>{if(!D[k])return null;const Q=loc(D[k]);return {calc:[Q.h1,curl(k)],head:t('Recettes'),items:Q.styles.map(x=>[x.name,rurl(k,x.id)||'#'+k+'/'+x.id]).concat(LANG==='fr'&&k==='pizza'?[['Calzone salentino fritto','/recette-calzone-salentino-fritto']]:LANG==='fr'&&k==='feuilletee'?[['Galette des rois','/recette-galette-des-rois']]:LANG==='fr'&&k==='crepes'?[['Crêpes de la Chandeleur','/recette-crepes-chandeleur']]:[])}};
 {const dd=document.createElement('div');dd.className='catdd';dd.id='catdd';dd.hidden=true;dd.setAttribute('role','menu');document.body.appendChild(dd);
 let cur=null,tmo=null,hov=false;const esc2=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const close=()=>{dd.hidden=true;if(cur)cur.setAttribute('aria-expanded','false');cur=null};
 const open=a=>{const m=window.catItems(a.dataset.k);if(!m)return;if(cur&&cur!==a)cur.setAttribute('aria-expanded','false');cur=a;a.setAttribute('aria-expanded','true');
  dd.innerHTML=`<a class="cd-calc" href="${m.calc[1]}">${esc2(m.calc[0])}</a><hr><p class="cd-h">${esc2(m.head)}</p>`+m.items.map(i=>`<a href="${i[1]}"${i[2]?' aria-current="page"':''}>${esc2(i[0])}</a>`).join('');
  dd.hidden=false;const r=a.getBoundingClientRect(),w=dd.offsetWidth;dd.style.top=(r.bottom+10)+'px';dd.style.left=Math.max(12,Math.min(r.left-12,innerWidth-w-12))+'px'};
-document.addEventListener('click',e=>{const a=e.target.closest('nav a.lk[data-k]');if(a){e.preventDefault();if(cur===a&&!dd.hidden){if(hov){hov=false;return}close()}else{open(a);hov=false}return}if(!dd.contains(e.target))close()});
+document.addEventListener('click',e=>{const a=e.target.closest('nav a.lk[data-k]');if(a){if(LANG==='fr'){close();return}e.preventDefault();if(cur===a&&!dd.hidden){if(hov){hov=false;return}close()}else{open(a);hov=false}return}if(!dd.contains(e.target))close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
 addEventListener('resize',close);addEventListener('scroll',()=>{if(!dd.hidden&&cur){const r=cur.getBoundingClientRect();if(r.bottom<0)close();else dd.style.top=(r.bottom+10)+'px'}},{passive:true});
 dd.addEventListener('click',e=>{if(e.target.closest('a'))close()});
