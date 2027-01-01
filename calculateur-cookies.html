@@ -350,7 +350,7 @@ nav .acc{color:#fff;font-weight:700;text-decoration:none;border:1.5px solid #fff
 </section>
 
 <section class="band cont calcv">
- <div class="wrap"><h2>Recettes</h2><div class="cards rcards" id="fam"><a href="/recette-pate-a-cookies"><img src="/img/recette-pate-a-cookies-16x9-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><b>Cookies moelleux classiques</b></a><a href="/recette-cookies-new-york"><img src="/img/recette-cookies-new-york-16x9-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><b>Cookies épais façon New York</b></a></div></div>
+ <div class="wrap"><h2>Recettes</h2><style>html:not([lang=fr]) .outil{display:none}</style><p class="outil" id="outilLev" lang="fr" style="margin:0 0 22px" hidden>Pas de levure fraîche ? <a href="/conversion-levure" style="color:var(--red2);font-weight:600">Convertir en levure sèche</a>.</p><div class="cards rcards" id="fam"><a href="/recette-pate-a-cookies"><img src="/img/recette-pate-a-cookies-16x9-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><b>Cookies moelleux classiques</b></a><a href="/recette-cookies-new-york"><img src="/img/recette-cookies-new-york-16x9-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><b>Cookies épais façon New York</b></a></div></div>
 </section>
 
 <section class="band cont calcv" style="background:var(--card)">
@@ -714,7 +714,7 @@ function render(k){
  const qh=q.mode==='count'?t('Poids'):'g/cm²';
  $('refh').innerHTML=`<tr><th>${t('Style')}</th><th>${qh}</th>${P.ing.map(i=>`<th>${i[1].split(' (')[0].split('（')[0]}</th>`).join('')}</tr>`;
  $('ref').innerHTML=P.styles.map(s=>`<tr><td>${rurl(k,s.id)?`<a href="${rurl(k,s.id)}">${s.name}</a>`:s.name}</td><td>${q.mode==='count'?s.q.w+' g':pc(s.dens)}</td>${P.ing.map(i=>`<td>${s.v[i[0]]?pct(s.v[i[0]]):'–'}</td>`).join('')}</tr>`).join('');
- $('fam').innerHTML=P.styles.map(s=>[RP[k+'/'+s.id],s.name,rurl(k,s.id)]).filter(x=>x[0]).concat(LANG==='fr'&&k==='feuilletee'?[['recette-galette-des-rois-photo','Galette des rois','/recette-galette-des-rois']]:[]).map(x=>`<a href="${x[2]}"><img src="/img/${x[0]}-16x9-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><b>${x[1]}</b></a>`).join('');
+ $('fam').innerHTML=P.styles.map(s=>[RP[k+'/'+s.id],s.name,rurl(k,s.id)]).filter(x=>x[0]).concat(LANG==='fr'&&k==='feuilletee'?[['recette-galette-des-rois-photo','Galette des rois','/recette-galette-des-rois']]:[]).map(x=>`<a href="${x[2]}"><img src="/img/${x[0]}-16x9-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"><b>${x[1]}</b></a>`).join('');if($('outilLev'))$('outilLev').hidden=!['pizza','pain','focaccia','brioche'].includes(k);
  $('faq').innerHTML=P.faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
  $('note').textContent=isF()?t('Quantité de levure estimée : elle varie selon la farine et la levure utilisées. Ajustez au besoin.'):t('Les œufs sont comptés à 50 g sans coquille (calibre moyen), un jaune à 18 g.');
  const st=ld('patometre:'+k);
