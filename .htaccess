@@ -16,10 +16,10 @@ RewriteCond %{HTTP:X-Forwarded-Proto} !https
 RewriteRule ^(.*)$ https://patometre.com/$1 [R=301,L]
 
 # Calculateurs et pages pratiques : vraies pages (ex. /calculateur-pain, /a-propos)
-RewriteCond %{THE_REQUEST} \s/(calculateur-[a-z-]+|confidentialite|mentions-legales|conditions|a-propos|contact|recettes)\.html[\s?] [NC]
+RewriteCond %{THE_REQUEST} \s/(calculateur-[a-z-]+|conversion-levure|confidentialite|mentions-legales|conditions|a-propos|contact|recettes)\.html[\s?] [NC]
 RewriteRule ^ /%1 [R=301,L]
 RewriteCond %{DOCUMENT_ROOT}/$1.html -f
-RewriteRule ^(calculateur-[a-z-]+|confidentialite|mentions-legales|conditions|a-propos|contact|recettes)/?$ /$1.html [L]
+RewriteRule ^(calculateur-[a-z-]+|conversion-levure|confidentialite|mentions-legales|conditions|a-propos|contact|recettes)/?$ /$1.html [L]
 # Versions linguistiques des pages légales
 RewriteCond %{DOCUMENT_ROOT}/$1/recettes.html -f
 RewriteRule ^(en|it|de|es|pt)/recettes/?$ /$1/recettes.html [L]
